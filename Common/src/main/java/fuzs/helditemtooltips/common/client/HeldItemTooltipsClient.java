@@ -6,7 +6,7 @@ import fuzs.helditemtooltips.common.client.gui.screens.inventory.tooltip.compone
 import fuzs.helditemtooltips.common.client.handler.SelectedItemHandler;
 import fuzs.helditemtooltips.common.config.ClientConfig;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 
 public class HeldItemTooltipsClient implements ClientModConstructor {
@@ -34,8 +34,8 @@ public class HeldItemTooltipsClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.replaceGuiLayer(GuiLayersContext.HELD_ITEM_TOOLTIP, (GuiLayersContext.Layer layer) -> {
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.replaceHudLayer(HudLayersContext.HELD_ITEM_TOOLTIP, (HudLayersContext.Layer layer) -> {
             return SelectedItemHandler.INSTANCE::renderSelectedItemName;
         });
     }

@@ -4,13 +4,11 @@ import fuzs.helditemtooltips.common.HeldItemTooltips;
 import fuzs.helditemtooltips.common.client.gui.screens.inventory.tooltip.HoverTextManager;
 import fuzs.helditemtooltips.common.config.ClientConfig;
 import fuzs.helditemtooltips.common.config.HoverTextBackground;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -62,7 +60,7 @@ public class SelectedItemHandler {
         }
     }
 
-    public void renderSelectedItemName(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void renderSelectedItemName(GuiGraphicsExtractor guiGraphics) {
 
         if (this.highlightingItemStack.isEmpty()) return;
 
@@ -185,7 +183,7 @@ public class SelectedItemHandler {
     }
 
     private static int textWidth(Font font, List<Component> lines, int index) {
-        int clampedIndex = Mth.clamp(index, 0, lines.size() - 1);
+        int clampedIndex = Math.clamp(index, 0, lines.size() - 1);
         return clampedIndex == index ? font.width(lines.get(index)) : 0;
     }
 

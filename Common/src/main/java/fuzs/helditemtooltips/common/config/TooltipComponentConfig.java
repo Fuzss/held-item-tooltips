@@ -2,6 +2,7 @@ package fuzs.helditemtooltips.common.config;
 
 import fuzs.puzzleslib.common.api.config.v3.Config;
 import fuzs.puzzleslib.common.api.config.v3.ConfigCore;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.TooltipFlag;
@@ -65,7 +66,7 @@ public class TooltipComponentConfig implements ConfigCore {
         Style composeStyle() {
             Style style = Style.EMPTY;
             if (this.useTextColor) {
-                style = style.withColor(this.textColor.getTextColor());
+                style = style.withColor(AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(this.textColor));
             }
 
             if (this.obfuscated) {
